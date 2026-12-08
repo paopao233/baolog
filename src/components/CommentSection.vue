@@ -65,7 +65,7 @@ const children = (id: number) => comments.value.filter(c => c.parent === id)
         </div></div>
       </div>
       <p class="comment-form-comment">
-        <textarea v-model="content" class="form-control" spellcheck="false" placeholder="快来评论一下这篇文章吧(所有评论要经过管理员审核后才可以显示哦)~"></textarea>
+        <textarea v-model="content" id="comments" class="form-control" spellcheck="false" placeholder="快来评论一下这篇文章吧(所有评论要经过管理员审核后才可以显示哦)~"></textarea>
       </p>
       <button class="btn btn-sm btn-dark comment_submit" :disabled="busy" @click="submit">发表评论</button>
       <span v-if="message" class="ml-2">{{ message }}</span>
