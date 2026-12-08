@@ -2,7 +2,7 @@
 if (!defined('ABSPATH')) { exit; }
 
 add_action('wp_loaded', function () {
-    if (get_option('baolog_seeded_v4')) return;
+    if (get_option('baolog_seeded_v5')) return;
 
     $items = [
         ['京东', '京东年货节预热：家电每满 300 减 50，可叠加国家补贴', '京东年货节预热场开启，家电品类每满 300 减 50，上不封顶。冰箱、洗衣机、空调、电视等大件均可参与，还能叠加国家以旧换新补贴，最高再减 20%。', '下单技巧：先领品类券再凑单，凑满 300 的整数倍最划算；大件建议选京东自营，送货安装一条龙，旧机回收还能抵现。活动到本月底，热门型号库存紧张，看中先锁单。'],
@@ -42,7 +42,7 @@ add_action('wp_loaded', function () {
             'post_status' => 'publish',
             'post_category' => isset($cats[$cat]) ? [$cats[$cat]] : [],
             'tags_input' => [$cat, '优惠', '线报'],
-            'post_date' => date('Y-m-d H:i:s', time() - ($i + 1) * 3600 * 7),
+            'post_date' => wp_date('Y-m-d H:i:s', time() - ($i + 1) * 3600 * 7),
         ]);
         update_post_meta($id, 'views', rand(120, 4800));
         update_post_meta($id, 'specs_zan', rand(3, 96));
@@ -63,24 +63,6 @@ add_action('wp_loaded', function () {
             ]);
         }
     }
-    update_option('baolog_seeded_v4', 1);
+    update_option('baolog_seeded_v5', 1);
 });
 
-add_action('rest_api_init', function () {
-    register_rest_route('baolog/v1', '/seed-debug', [
-        'methods' => 'GET',
-        'permission_callback' => '__return_true',
-        'callback' => function () {
-            return [
-                'v2' => get_option('baolog_seeded_v2'),
-                'v3' => get_option('baolog_seeded_v3'),
-                'v4' => get_option('baolog_seeded_v4'),
-                'posts' => wp_count_posts()->publish,
-                'test' => (function () {
-                    $id = wp_insert_post(['post_title' => 'seed-debug-test', 'post_content' => 'x', 'post_status' => 'publish', 'post_date' => date('Y-m-d H:i:s', time() - 3600)], true);
-                    return is_wp_error($id) ? $id->get_error_message() : $id;
-                })(),
-            ];
-        },
-    ]);
-});
