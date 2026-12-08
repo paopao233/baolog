@@ -2,7 +2,7 @@
 if (!defined('ABSPATH')) { exit; }
 
 add_action('wp_loaded', function () {
-    if (get_option('baolog_seeded_v8')) return;
+    if (get_option('baolog_seeded_v9')) return;
 
     $items = [
         ['京东', '京东年货节预热：家电每满 300 减 50，可叠加国家补贴', '京东年货节预热场开启，家电品类每满 300 减 50，上不封顶。冰箱、洗衣机、空调、电视等大件均可参与，还能叠加国家以旧换新补贴，最高再减 20%。', '下单技巧：先领品类券再凑单，凑满 300 的整数倍最划算；大件建议选京东自营，送货安装一条龙，旧机回收还能抵现。活动到本月底，热门型号库存紧张，看中先锁单。'],
@@ -35,7 +35,7 @@ add_action('wp_loaded', function () {
     $cats = [];
     foreach (get_categories(['hide_empty' => false]) as $c) $cats[$c->name] = $c->term_id;
 
-    foreach ($posts as $i => [$cat, $title, $p1, $p2]) {
+    foreach ($items as $i => [$cat, $title, $p1, $p2]) {
         update_option('baolog_seed_debug', 'item '.$i.' '.$title);
         if (get_page_by_title($title, OBJECT, 'post')) continue;
         $id = wp_insert_post([
@@ -65,9 +65,5 @@ add_action('wp_loaded', function () {
             ]);
         }
     }
-    update_option('baolog_seeded_v8', 1);
-});
-add_action('rest_api_init', function () {
-    register_rest_route('baolog/v1', '/seed-debug', ['methods' => 'GET', 'permission_callback' => '__return_true',
-        'callback' => function () { return ['debug' => get_option('baolog_seed_debug'), 'v8' => get_option('baolog_seeded_v8')]; }]);
+    update_option('baolog_seeded_v9', 1);
 });
