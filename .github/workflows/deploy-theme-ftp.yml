@@ -2,7 +2,7 @@ name: Deploy theme via FTP
 
 on:
   push:
-    branches: [main]
+    branches: [v2]
 
 jobs:
   deploy:
