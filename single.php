@@ -10,7 +10,7 @@ $options = get_option('baolog_framework');
 ?>
 <body>
 <main id="body">
-    <div class="container">
+    <div class="mx-auto max-w-5xl px-4">
         <div class="divider"></div>
         <div class="breadcrumb bg-light d-none d-md-flex">
             <li class="breadcrumb-item"><i class="icon icon-home mr-2"></i><a href="<?php echo get_option('home'); ?>">首页</a>
@@ -20,10 +20,10 @@ $options = get_option('baolog_framework');
         </div>
         <div class="thread-body">
             <div class="thread-top text-center my-4">
-                <h1 class="title font-weight-bold mb-3">
+                <h1 class="title font-bold mb-3">
                     <a href="<?php the_permalink(); ?>" rel="bookmark"><?php the_title(); ?></a>
                 </h1>
-                <div class="text-muted text-small">
+                <div class="text-gray-400 text-sm">
                     <span class="mr-2">
                     <?php the_post();
                     echo get_avatar(get_the_author_meta('ID'), $args['96'], '', 'avatar', array('class' => 'avatar-1 mr-1'));
@@ -44,7 +44,7 @@ $options = get_option('baolog_framework');
             </div>
             
             <div class="divider"></div>
-            <div class="thread-content message break-all">
+            <div class="thread-content break-all">
                 <!--内容区-->
                 <!--文章是否已经很久未更新-->
                 <?php baolog_is_overdue() ?>
@@ -55,7 +55,7 @@ $options = get_option('baolog_framework');
                 </div>
             </div>
             
-             <div class="thread-footer plugin d-flex justify-content-center my-4">
+             <div class="thread-footer flex justify-center my-4">
                     <!--like (Vue island)-->
                     <div class="px-2" data-vue="favorite-button" data-post-id="<?php the_ID(); ?>"></div>
                     <div class="haya-favoriter px-2" data-vue="like-button" data-post-id="<?php the_ID(); ?>" data-count="<?php echo (int) get_post_meta($post->ID, 'specs_zan', true); ?>" data-liked="<?php echo isset($_COOKIE['specs_zan_' . $post->ID]) ? '1' : '0'; ?>"></div>
@@ -93,8 +93,8 @@ $options = get_option('baolog_framework');
             
             <div class="divider"></div>
             <div class="related-body">
-                <h5 class="text-center font-weight-bold">相关文章</h5>
-                <ul class="related-list list-unstyled d-flex flex-wrap my-3">
+                <h5 class="text-center font-bold">相关文章</h5>
+                <ul class="related-list flex flex-wrap my-3">
                     <?php
                     if (is_single()) :
                         global $post;
