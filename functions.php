@@ -79,3 +79,5 @@ require_once get_template_directory() . '/inc/footer.php';
 
 require_once get_template_directory() . '/inc/assets.php';
 require_once get_template_directory() . '/inc/rest/posts.php';
+require_once get_template_directory() . '/inc/rest/comments.php';
+require_once get_template_directory() . '/inc/rest/auth.php';

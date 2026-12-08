@@ -1,10 +1,18 @@
 import { createApp, type Component } from 'vue'
 import LikeButton from './components/LikeButton.vue'
+import CommentSection from './components/CommentSection.vue'
+import AuthForm from './components/AuthForm.vue'
+import ShareBar from './components/ShareBar.vue'
+import BackToTop from './components/BackToTop.vue'
 
 // Registry of Vue islands. PHP templates mount them with:
 // <div data-vue="like-button" data-post-id="123"></div>
 const registry: Record<string, Component> = {
   'like-button': LikeButton,
+  'comment-section': CommentSection,
+  'auth-form': AuthForm,
+  'share-bar': ShareBar,
+  'back-to-top': BackToTop,
 }
 
 function mountAll() {

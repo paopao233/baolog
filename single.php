@@ -59,11 +59,8 @@ $options = get_option('baolog_framework');
                     <!--like (Vue island)-->
                     <div class="haya-favoriter px-2" data-vue="like-button" data-post-id="<?php the_ID(); ?>" data-count="<?php echo (int) get_post_meta($post->ID, 'specs_zan', true); ?>" data-liked="<?php echo isset($_COOKIE['specs_zan_' . $post->ID]) ? '1' : '0'; ?>"></div>
                     
-                <!--share-->
-                    <div class="share px-2">
-                        <a href="#" data-toggle="modal" data-target="#shareModal"
-                           class="btn btn-outline-info share-post">分享文章</a>
-                    </div>
+                <!--share (Vue island)-->
+                    <div class="share px-2" data-vue="share-bar" data-title="<?php echo esc_attr(get_the_title()); ?>" data-url="<?php echo esc_url(get_permalink()); ?>"></div>
                     <!--support-->
                     <div class="support-author px-2">
                         <a  website="<?php

@@ -38,6 +38,7 @@ echo '<script>console.log("\n %c '. THEME_NAME .'主题v' . THEME_VERSIONNAME . 
     </div>
   <?php wp_footer(); ?>
 </div>
+<div data-vue="back-to-top"></div>
 </body>
 <script src="<?php bloginfo('template_url'); ?>/assets/js/jquery-3.1.0.js"></script>
 <script src="<?php bloginfo('template_url'); ?>/assets/js/lang.js"></script>
