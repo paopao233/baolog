@@ -1,8 +1,8 @@
 <?php
 if (!defined('ABSPATH')) { exit; }
 
-add_action('init', function () {
-    if (get_option('baolog_seeded_v3')) return;
+add_action('wp_loaded', function () {
+    if (get_option('baolog_seeded_v4')) return;
 
     $items = [
         ['京东', '京东年货节预热：家电每满 300 减 50，可叠加国家补贴', '京东年货节预热场开启，家电品类每满 300 减 50，上不封顶。冰箱、洗衣机、空调、电视等大件均可参与，还能叠加国家以旧换新补贴，最高再减 20%。', '下单技巧：先领品类券再凑单，凑满 300 的整数倍最划算；大件建议选京东自营，送货安装一条龙，旧机回收还能抵现。活动到本月底，热门型号库存紧张，看中先锁单。'],
@@ -63,5 +63,5 @@ add_action('init', function () {
             ]);
         }
     }
-    update_option('baolog_seeded_v3', 1);
+    update_option('baolog_seeded_v4', 1);
 });
