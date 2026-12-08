@@ -8,7 +8,7 @@ if (!defined('ABSPATH')) {
 function ajax_login_init()
 {
 
-    wp_register_script('ajax-login-script', get_template_directory_uri() . '/js/ajax-login-script.js');
+    wp_register_script('ajax-login-script', get_template_directory_uri() . '/assets/js/ajax-login-script.js');
     // wp_enqueue_script('ajax-login-script');
 
     wp_localize_script('ajax-login-script', 'ajax_login_object', array(

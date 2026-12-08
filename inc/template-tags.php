@@ -263,7 +263,7 @@ function countdown_js()
 
 add_shortcode('countdown', 'countdown');
 add_action('wp_footer', 'countdown_js');
-wp_register_script('countdown_js', get_template_directory_uri() . '/js/countdownjs.js', array(), '1.0', false);
+wp_register_script('countdown_js', get_template_directory_uri() . '/assets/js/countdownjs.js', array(), '1.0', false);
 wp_enqueue_script('countdown_js');
 
 

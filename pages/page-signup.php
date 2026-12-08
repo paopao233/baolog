@@ -101,7 +101,7 @@ if (!$user_ID) { //判断用户是否登录
 <?php get_sidebar();
       get_footer();
 ?>
-<script src="<?php bloginfo('template_url'); ?>/js/lang.js"></script>
+<script src="<?php bloginfo('template_url'); ?>/assets/js/lang.js"></script>
 <script type="text/javascript">
     jQuery('form#signup').on('submit', function (e) {
         e.preventDefault();
