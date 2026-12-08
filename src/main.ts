@@ -4,6 +4,13 @@ import CommentSection from './components/CommentSection.vue'
 import AuthForm from './components/AuthForm.vue'
 import ShareBar from './components/ShareBar.vue'
 import BackToTop from './components/BackToTop.vue'
+import Countdown from './components/Countdown.vue'
+import FoldPlane from './components/FoldPlane.vue'
+import SupportButton from './components/SupportButton.vue'
+import SearchForm from './components/SearchForm.vue'
+import TougaoForm from './components/TougaoForm.vue'
+import LanzouTool from './components/LanzouTool.vue'
+import DouyinTool from './components/DouyinTool.vue'
 
 // Registry of Vue islands. PHP templates mount them with:
 // <div data-vue="like-button" data-post-id="123"></div>
@@ -13,6 +20,13 @@ const registry: Record<string, Component> = {
   'auth-form': AuthForm,
   'share-bar': ShareBar,
   'back-to-top': BackToTop,
+  'countdown': Countdown,
+  'fold-plane': FoldPlane,
+  'support-button': SupportButton,
+  'search-form': SearchForm,
+  'tougao-form': TougaoForm,
+  'lanzou-tool': LanzouTool,
+  'douyin-tool': DouyinTool,
 }
 
 function mountAll() {

@@ -61,13 +61,8 @@ $options = get_option('baolog_framework');
                     
                 <!--share (Vue island)-->
                     <div class="share px-2" data-vue="share-bar" data-title="<?php echo esc_attr(get_the_title()); ?>" data-url="<?php echo esc_url(get_permalink()); ?>"></div>
-                    <!--support-->
-                    <div class="support-author px-2">
-                        <a  website="<?php
-                        $options = get_option('baolog_framework');
-                        echo $options['baolog-page-support'];
-                        ?>" class="btn btn-outline-danger support-us">赞助网站</a>
-                    </div>
+                    <!--support (Vue island)-->
+                    <div class="support-author px-2" data-vue="support-button" data-alipay="<?php $o = get_option('baolog_framework'); echo esc_url($o['baolog-alipay'] ?? get_template_directory_uri() . '/images/page/support/alipay.png'); ?>" data-wechat="<?php echo esc_url($o['baolog-wechat'] ?? get_template_directory_uri() . '/images/page/support/wechat.png'); ?>"></div>
                     
                  <?php
                 get_template_part('template-parts/content-modal');

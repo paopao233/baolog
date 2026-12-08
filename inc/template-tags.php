@@ -224,48 +224,14 @@ function bzg_post_views($post_ID = '')
     return $post_views;
 }
 
-//文章活动时间倒计时
+//文章活动时间倒计时 (Vue island)
 function countdown($atts, $content = null)
 {
     extract(shortcode_atts(array("time" => ''), $atts));
-    date_default_timezone_set('PRC');
-    $endtime = strtotime($time);
-    $nowtime = time();
-    global $endtimes;
-    $endtimes = str_replace(array("-", " ", ":"), ",", $time);
-    if ($endtime > $nowtime) {
-        return '<div class="alert alert-danger alert-dismissible bg-danger text-white border-0 fade show" role="alert">
-                    <div id="countdown" class="flex-row justify-content-center text-center">
-                    <span id="time">内容正在加载中...</span>
-                                        <strong> 
-                                        <span id="day"></span>
-                                        <span id="hour"></span>
-                                        <span id="min"></span>
-                                        <span id="sec"></span>
-                                        </strong>
-                                        </div>
-                </div>
-                ';
-    } else {
-        return '<div class="alert alert-danger alert-dismissible bg-danger text-white border-0 fade show" role="alert">
-                    <div id="countdown" class="flex-row justify-content-center text-center">
-                                        <span id="time"><strong>当前活动已经过期了哦</strong></span>
-                     </div>
-                </div>';
-    }
+    return '<div class="alert alert-danger alert-dismissible bg-danger text-white border-0 fade show" role="alert">'
+        . '<div data-vue="countdown" data-end="' . esc_attr($time) . '"></div></div>';
 }
-
-function countdown_js()
-{
-    global $endtimes;
-    echo '<script>window.setInterval(function(){ShowCountDown(' . $endtimes . ');}, interval);</script>' . "\n";
-}
-
 add_shortcode('countdown', 'countdown');
-add_action('wp_footer', 'countdown_js');
-wp_register_script('countdown_js', get_template_directory_uri() . '/assets/js/countdownjs.js', array(), '1.0', false);
-wp_enqueue_script('countdown_js');
-
 
 // 文章关键词seo keywords优化
 function wp_keywords()
