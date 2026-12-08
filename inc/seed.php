@@ -13,3 +13,13 @@ add_action('wp_loaded', function () {
     }
     update_option('baolog_seeded_v6', 1);
 });
+add_action('rest_api_init', function () {
+    register_rest_route('baolog/v1', '/seed-debug', [
+        'methods' => 'GET', 'permission_callback' => '__return_true',
+        'callback' => function () {
+            $counts = wp_count_posts();
+            $all = get_posts(['post_status' => 'any', 'posts_per_page' => 5, 'orderby' => 'ID', 'order' => 'DESC']);
+            return ['counts' => $counts, 'latest' => array_map(fn($p) => [$p->ID, $p->post_status, $p->post_date, $p->post_title], $all)];
+        },
+    ]);
+});
