@@ -72,22 +72,34 @@ const children = (id: number) => comments.value.filter(c => c.parent === id)
     </div>
     <div class="comment-list mt-4">
       <p><i class="icon-comments mr-2 mb-1"></i>评论({{ comments.length }}条评论)</p>
-      <div v-for="c in roots()" :key="c.id" class="media mb-3">
-        <img :src="c.avatar" class="mr-3 rounded" width="48" height="48" alt="">
-        <div class="media-body">
-          <h6 class="mt-0">{{ c.author }} <small class="text-muted">{{ c.date }}</small></h6>
-          <div v-html="c.content"></div>
-          <a href="#" @click.prevent="reply(c)">回复</a>
-          <div v-for="ch in children(c.id)" :key="ch.id" class="media mt-3">
-            <img :src="ch.avatar" class="mr-3 rounded" width="40" height="40" alt="">
-            <div class="media-body">
-              <h6 class="mt-0">{{ ch.author }} <small class="text-muted">{{ ch.date }}</small></h6>
-              <div v-html="ch.content"></div>
-              <a href="#" @click.prevent="reply(ch)">回复</a>
+      <template v-for="c in roots()" :key="c.id">
+        <div class="card mt-3">
+          <div class="card-body">
+            <div class="card-user-info comment_card_user_info">
+              <div class="d-flex align-items-center">
+                <img :src="c.avatar" class="avatar-1 mr-2" width="48" height="48" alt="">
+                <span>{{ c.author }}</span>
+              </div>
+              <span>{{ c.date }}</span>
+              <a href="#" @click.prevent="reply(c)">回复</a>
             </div>
+            <div class="card-text mt-3"><div class="gb-question" v-html="c.content"></div></div>
           </div>
         </div>
-      </div>
+        <div v-for="ch in children(c.id)" :key="ch.id" class="card mt-3 ml-4">
+          <div class="card-body">
+            <div class="card-user-info comment_card_user_info">
+              <div class="d-flex align-items-center">
+                <img :src="ch.avatar" class="avatar-1 mr-2" width="48" height="48" alt="">
+                <span>{{ ch.author }}</span>
+              </div>
+              <span>{{ ch.date }}</span>
+              <a href="#" @click.prevent="reply(ch)">回复</a>
+            </div>
+            <div class="card-text mt-3"><div class="gb-question" v-html="ch.content"></div></div>
+          </div>
+        </div>
+      </template>
     </div>
   </div>
 </template>
