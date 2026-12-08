@@ -58,8 +58,8 @@ $options = get_option('baolog_framework');
 <!--刷新缓存-->
 <?php flush(); ?>
 <div class="header mb-3">
-    <div class="container">
-        <div class="jumbotron d-lg-block d-none bg-white mb-0 text-center ">
+    <div class="mx-auto max-w-5xl px-4">
+        <div class="hidden lg:block bg-white mb-0 text-center py-8">
             <h1><a href="<?php echo get_option('home'); ?>"><?php bloginfo('name') ?></a></h1>
             <span class="text-grey"><?php
                 $options = get_option('baolog_framework');
@@ -67,7 +67,7 @@ $options = get_option('baolog_framework');
                 ?></span>
         </div>
         <?php
-        echo '<div class="d-sm-none d-block text-center mt-4 navbar-logo-brand"><h2><a href="';
+        echo '<div class="sm:hidden block text-center mt-4"><h2><a href="';
         echo get_option('home') . '">';
         echo bloginfo('name') . '</a></h2></div>';
         ?>
