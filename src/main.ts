@@ -5,6 +5,7 @@ import AuthForm from './components/AuthForm.vue'
 import ShareBar from './components/ShareBar.vue'
 import BackToTop from './components/BackToTop.vue'
 import Countdown from './components/Countdown.vue'
+import LegacyUi from './components/LegacyUi.vue'
 import FoldPlane from './components/FoldPlane.vue'
 import SupportButton from './components/SupportButton.vue'
 import SearchForm from './components/SearchForm.vue'
@@ -21,6 +22,7 @@ const registry: Record<string, Component> = {
   'share-bar': ShareBar,
   'back-to-top': BackToTop,
   'countdown': Countdown,
+  'legacy-ui': LegacyUi,
   'fold-plane': FoldPlane,
   'support-button': SupportButton,
   'search-form': SearchForm,

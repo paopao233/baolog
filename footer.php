@@ -39,41 +39,14 @@ echo '<script>console.log("\n %c '. THEME_NAME .'主题v' . THEME_VERSIONNAME . 
   <?php wp_footer(); ?>
 </div>
 <div data-vue="back-to-top"></div>
+<div data-vue="legacy-ui"></div>
 </body>
-<script src="<?php bloginfo('template_url'); ?>/assets/js/jquery-3.1.0.js"></script>
-<script src="<?php bloginfo('template_url'); ?>/assets/js/lang.js"></script>
-<script src="<?php bloginfo('template_url'); ?>/assets/js/popper.js"></script>
-<script src="<?php bloginfo('template_url'); ?>/assets/js/bootstrap.js"></script>
-<script src="<?php bloginfo('template_url'); ?>/assets/js/baolog-alert.js"></script>
-<script src="<?php bloginfo('template_url'); ?>/assets/js/baolog-func.js"></script>
-<script src="<?php bloginfo('template_url'); ?>/assets/js/baolog-page.js"></script>
 <?php 
     if (is_singular()) {
         wp_print_scripts('pagejs'); 
     }
 ?>
 
-<script>
-    jsearch_form = $('#search_form');
-    jsearch_form.on('submit', function () {
-        var keyword = jsearch_form.find('input[name="s"]').val();
-        if ($.trim(keyword) == '') {
-            //php7.3 only
-            $.alert('请输入关键词后再搜索...', 30, {size: 'sm'});
-            return false;
-        }
-    });
-</script>
-<script>
-    $('.share-logo').click(function (){
-        $('#shareModal').modal('hide')
-    })
-
-    $(".support-author").click(function(){
-        $("#supportModalCenter").modal({
-        });
-    });
-</script>
 
 <div style="position: fixed; right: 10px; bottom: 20px;width: 100px;height: auto;">
     <?php baolog_advertisement("global-right"); ?>
