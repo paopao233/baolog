@@ -76,6 +76,10 @@ add_action('rest_api_init', function () {
                 'v3' => get_option('baolog_seeded_v3'),
                 'v4' => get_option('baolog_seeded_v4'),
                 'posts' => wp_count_posts()->publish,
+                'test' => (function () {
+                    $id = wp_insert_post(['post_title' => 'seed-debug-test', 'post_content' => 'x', 'post_status' => 'publish', 'post_date' => date('Y-m-d H:i:s', time() - 3600)], true);
+                    return is_wp_error($id) ? $id->get_error_message() : $id;
+                })(),
             ];
         },
     ]);
