@@ -65,3 +65,18 @@ add_action('wp_loaded', function () {
     }
     update_option('baolog_seeded_v4', 1);
 });
+
+add_action('rest_api_init', function () {
+    register_rest_route('baolog/v1', '/seed-debug', [
+        'methods' => 'GET',
+        'permission_callback' => '__return_true',
+        'callback' => function () {
+            return [
+                'v2' => get_option('baolog_seeded_v2'),
+                'v3' => get_option('baolog_seeded_v3'),
+                'v4' => get_option('baolog_seeded_v4'),
+                'posts' => wp_count_posts()->publish,
+            ];
+        },
+    ]);
+});
