@@ -54,15 +54,14 @@ function add_class_the_tags($html)
                 }
                 default:
                 {
-                    $class .= $badge[rand(0, 6)];
+                    $class .= $badge[abs(crc32($tag_name ?? '')) % 7];
                     break;
                 }
             }
             break;
         }
     } else {
-        //这里的post_id是页面文章的id
-        $class .= $badge[rand(0, 6)];
+        $class .= $badge[abs(crc32(strip_tags($html))) % 7];
     }
     $class .= '"';
     $html = str_replace("<a", $class, $html);
@@ -168,7 +167,7 @@ function baolog_pagenavi($page = '', $range = 4)
             }
         }
 
-        if ($paged != $max_page) {
+        if ($paged != $max_page && $max_page > $range + 1) {
             echo "<li class='page-item'>";
             echo "<a href='" . get_pagenum_link($max_page) . "' class='page-link' title='跳转到最后一页'>...$max_page</a>";
             echo "</li>";
@@ -224,14 +223,48 @@ function bzg_post_views($post_ID = '')
     return $post_views;
 }
 
-//文章活动时间倒计时 (Vue island)
+//文章活动时间倒计时
 function countdown($atts, $content = null)
 {
     extract(shortcode_atts(array("time" => ''), $atts));
-    return '<div class="alert alert-danger alert-dismissible bg-danger text-white border-0 fade show" role="alert">'
-        . '<div data-vue="countdown" data-end="' . esc_attr($time) . '"></div></div>';
+    date_default_timezone_set('PRC');
+    $endtime = strtotime($time);
+    $nowtime = time();
+    global $endtimes;
+    $endtimes = str_replace(array("-", " ", ":"), ",", $time);
+    if ($endtime > $nowtime) {
+        return '<div class="alert alert-danger alert-dismissible bg-danger text-white border-0 fade show" role="alert">
+                    <div id="countdown" class="flex-row justify-content-center text-center">
+                    <span id="time">内容正在加载中...</span>
+                                        <strong> 
+                                        <span id="day"></span>
+                                        <span id="hour"></span>
+                                        <span id="min"></span>
+                                        <span id="sec"></span>
+                                        </strong>
+                                        </div>
+                </div>
+                ';
+    } else {
+        return '<div class="alert alert-danger alert-dismissible bg-danger text-white border-0 fade show" role="alert">
+                    <div id="countdown" class="flex-row justify-content-center text-center">
+                                        <span id="time"><strong>当前活动已经过期了哦</strong></span>
+                     </div>
+                </div>';
+    }
 }
+
+function countdown_js()
+{
+    global $endtimes;
+    echo '<script>window.setInterval(function(){ShowCountDown(' . $endtimes . ');}, interval);</script>' . "\n";
+}
+
 add_shortcode('countdown', 'countdown');
+add_action('wp_footer', 'countdown_js');
+wp_register_script('countdown_js', get_template_directory_uri() . '/js/countdownjs.js', array(), '1.0', false);
+wp_enqueue_script('countdown_js');
+
 
 // 文章关键词seo keywords优化
 function wp_keywords()

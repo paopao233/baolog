@@ -385,3 +385,7 @@ a:hover {
 .wx_qr {
     margin-right: 15px;
 }
+
+/* nav one line */
+#menu-primary-items { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+#menu-primary-items::-webkit-scrollbar { display: none; }

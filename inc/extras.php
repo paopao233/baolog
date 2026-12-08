@@ -59,7 +59,7 @@ function baolog_get_most_viewed($limit, $day)
             echo '<li class="list-group-item px-0">
                  <div class="subject break-all">
                             <h2><a class="mr-1" href="' . get_permalink($post->ID) . '" target="' . $target . '"  rel="bookmark"  
-                            title="' . $post->post_title . '">' . wp_trim_words($post->post_title, 25) . '</a></h2>';
+                            title="' . $post->post_title . '">' . wp_trim_words($post->post_title, 40) . '</a></h2>';
             //标签
 
             echo get_the_tag_list('', '', '', $post->ID);
@@ -127,11 +127,11 @@ function balolog_get_the_posts()
         the_title();
         echo '" target="' . $target . '"rel="bookmark">';
         if (is_sticky()) echo '<span class="huux_thread_hlight_style1">';
-        echo wp_trim_words(get_the_title(), 25);//限制标题字数
+        echo wp_trim_words(get_the_title(), 40);//限制标题字数
         echo '</a></h2>';
         the_tags('', '', '');
         echo '</div><span class="num-font text-muted" style="flex-shrink: 0;';
-        if (($today == get_the_time('Y-m-d')) && !$is_open_posts_today) echo 'color:red !important;';
+        
         echo '">';
         the_time('Y-m-d H:i');
         echo '</span></li>';
