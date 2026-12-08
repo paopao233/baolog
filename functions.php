@@ -1033,3 +1033,5 @@ function baolog_check_sidebar_switcher($option)
 
 
 
+
+require_once get_template_directory() . '/inc/assets.php';
