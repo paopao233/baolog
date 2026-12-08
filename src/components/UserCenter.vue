@@ -26,7 +26,7 @@ function switchTab(t: typeof tab.value) { tab.value = t; load() }
       </div>
       <nav class="bg-white rounded-xl border border-gray-100 mt-4 p-2 flex md:flex-col gap-1">
         <button v-for="m in menus" :key="m[0]" @click="switchTab(m[0])"
-          class="flex-1 md:flex-none text-left px-4 py-2.5 rounded-lg text-sm"
+          class="flex-1 md:flex-none text-left px-4 py-2.5 rounded-lg text-sm w-full"
           :class="tab === m[0] ? 'bg-blue-50 text-blue-600 font-medium' : 'text-gray-600 hover:bg-gray-50'">{{ m[1] }}</button>
       </nav>
     </aside>
