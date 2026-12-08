@@ -56,31 +56,10 @@ $options = get_option('baolog_framework');
             </div>
             
              <div class="thread-footer plugin d-flex justify-content-center my-4">
-                    <!--like-->
-                    <div class="haya-favoriter px-2">
-            	<span class="btn-group haya-favoriter-info" role="group">
-					<button class="btn btn-outline-secondary js-haya-favorite-tip" href="javascript:;"
-                            data-action="ding" data-id="<?php the_ID(); ?>">
-				<i class="icon <?php if (isset($_COOKIE['specs_zan_' . $post->ID])) echo 'icon-star done'; else echo 'icon-star-o'; ?>"
-                   aria-label="喜欢本帖"></i>
-				<span class="haya-favorite-btn">喜欢</span>
-
-                	<button class="btn btn-outline-secondary" title="当前有 <?php if (get_post_meta($post->ID, 'specs_zan', true)) {
-                        echo get_post_meta($post->ID, 'specs_zan', true);
-                    } else {
-                        echo '0';
-                    } ?>人喜欢本贴"
-                		<span class="haya-favorite-user-count"><?php if (get_post_meta($post->ID, 'specs_zan', true)) {
-                                echo get_post_meta($post->ID, 'specs_zan', true);
-                            } else {
-                                echo '0';
-                            } ?></span>
-                	</button>
-            	</span>
-                    </div>
+                    <!--like (Vue island)-->
+                    <div class="haya-favoriter px-2" data-vue="like-button" data-post-id="<?php the_ID(); ?>" data-count="<?php echo (int) get_post_meta($post->ID, 'specs_zan', true); ?>" data-liked="<?php echo isset($_COOKIE['specs_zan_' . $post->ID]) ? '1' : '0'; ?>"></div>
                     
-                
-                    <!--share-->
+                <!--share-->
                     <div class="share px-2">
                         <a href="#" data-toggle="modal" data-target="#shareModal"
                            class="btn btn-outline-info share-post">分享文章</a>

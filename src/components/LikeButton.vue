@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const props = defineProps<{ postId?: string }>()
-const liked = ref(false)
-const count = ref(0)
+const props = defineProps<{ postId?: string; count?: string; liked?: string }>()
+const liked = ref(props.liked === '1')
+const count = ref(Number(props.count ?? 0))
 const busy = ref(false)
 
 declare global {
@@ -33,7 +33,13 @@ async function toggle() {
 </script>
 
 <template>
-  <button type="button" class="baolog-like-button" :disabled="busy" @click="toggle">
-    {{ liked ? '❤️' : '🤍' }} {{ count }}
-  </button>
+  <span class="btn-group haya-favoriter-info" role="group">
+    <button class="btn btn-outline-secondary" type="button" :disabled="busy" @click="toggle">
+      <i class="icon" :class="liked ? 'icon-star done' : 'icon-star-o'" aria-label="喜欢本帖"></i>
+      <span class="haya-favorite-btn">喜欢</span>
+    </button>
+    <button class="btn btn-outline-secondary" type="button" :title="`当前有 ${count} 人喜欢本贴`">
+      <span class="haya-favorite-user-count">{{ count }}</span>
+    </button>
+  </span>
 </template>
