@@ -82,3 +82,4 @@ require_once get_template_directory() . '/inc/rest/posts.php';
 require_once get_template_directory() . '/inc/rest/comments.php';
 require_once get_template_directory() . '/inc/rest/auth.php';
 require_once get_template_directory() . '/inc/rest/tougao.php';
+require_once get_template_directory() . '/inc/seo.php';
