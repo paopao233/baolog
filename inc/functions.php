@@ -247,8 +247,8 @@ function unregister_default_widgets()
 add_action("widgets_init", "unregister_default_widgets", 11);
 
 //admin css
-add_filter('login_headerurl', create_function(false,"return get_bloginfo('siteurl');"));
-add_filter('login_headertitle', create_function(false,"return get_bloginfo('description');"));
+add_filter('login_headerurl', function () { return get_bloginfo('siteurl'); });
+add_filter('login_headertitle', function () { return get_bloginfo('description'); });
 function nowspark_login_head() {
     echo '<style type="text/css">body.login #login h1 a {background:url(https://cn.gravatar.com/avatar/642a9efe79c22c568dc852c8774b8abf) no-repeat 0 0 transparent;}</style>';
 }
