@@ -1,4 +1,7 @@
 import { createApp, type Component } from 'vue'
+import './style.css'
+import FavoriteButton from './components/FavoriteButton.vue'
+import UserCenter from './components/UserCenter.vue'
 import LikeButton from './components/LikeButton.vue'
 import CommentSection from './components/CommentSection.vue'
 import AuthForm from './components/AuthForm.vue'
@@ -17,6 +20,8 @@ import DouyinTool from './components/DouyinTool.vue'
 // <div data-vue="like-button" data-post-id="123"></div>
 const registry: Record<string, Component> = {
   'like-button': LikeButton,
+  'favorite-button': FavoriteButton,
+  'user-center': UserCenter,
   'comment-section': CommentSection,
   'auth-form': AuthForm,
   'share-bar': ShareBar,
