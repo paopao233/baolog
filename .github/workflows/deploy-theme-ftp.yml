@@ -2,7 +2,7 @@ name: Deploy theme via FTP
 
 on:
   push:
-    branches: [v2]
+    branches: [main]
 
 jobs:
   deploy:
@@ -12,6 +12,18 @@ jobs:
 
       - name: PHP syntax check
         run: find . -name '*.php' -print0 | xargs -0 -r -n1 php -l
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build frontend
+        run: |
+          if [ -f package.json ]; then
+            npm ci
+            npm run build
+          fi
 
       - name: Deploy theme via FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -28,5 +40,11 @@ jobs:
             **/.git*/**
             **/.github/**
             **/.idea/**
+            **/node_modules/**
+            **/src/**
+            package.json
+            package-lock.json
+            vite.config.*
+            tsconfig*.json
             README.md
             LICENSE.txt
