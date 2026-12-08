@@ -73,7 +73,7 @@ $options = get_option('baolog_framework');
                     </div>
                     
                  <?php
-                get_template_part('component/content-modal');
+                get_template_part('template-parts/content-modal');
                 ?>
 
                 </div>
