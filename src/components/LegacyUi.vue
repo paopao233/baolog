@@ -27,14 +27,14 @@ onMounted(() => {
       if (el) { el.classList.remove('show'); el.style.display = 'none'; el.setAttribute('aria-hidden', 'true') }
       return
     }
-    const pill = target.closest<HTMLElement>('[data-toggle="pill"]')
+    const pill = target.closest<HTMLElement>('[data-toggle="pill"], [data-toggle="tab"]')
     if (pill) {
       e.preventDefault()
       const nav = pill.closest('.nav')
       nav?.querySelectorAll('.nav-link').forEach(a => a.classList.remove('active'))
       pill.classList.add('active')
       const paneId = pill.getAttribute('href')
-      const content = pill.closest('.row')?.querySelector('.tab-content')
+      const content = pill.closest('.row')?.querySelector('.tab-content') ?? document.querySelector('.tab-content')
       content?.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('show', 'active'))
       if (paneId) content?.querySelector(paneId)?.classList.add('show', 'active')
       return
