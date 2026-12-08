@@ -48,10 +48,10 @@ async function submit() {
     <div class="col-sm-12"><div class="form-group">
       <input v-model="tags" class="form-control" type="text" placeholder="文章标签*（以英文逗号分开）">
     </div></div>
-    <div class="col-sm-12"><div class="form-group">
+    <div class="col-sm-12" id="postform"><div class="form-group">
       <textarea v-model="content" rows="15" class="form-control" placeholder="请输入文章内容...（50到1000字）"></textarea>
     </div></div>
-    <div class="col-sm-12">
+    <div class="col-sm-12" id="submit_post">
       <button class="btn btn-danger pull-right" type="submit" :disabled="busy">投稿文章</button>
       <span v-if="msg" class="ml-2">{{ msg }}</span>
     </div>
