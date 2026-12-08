@@ -3,15 +3,15 @@ $is_one_layout = _lot('baolog-home-one-layout');
 ?>
 <!--header-->
 <main id="body">
-    <div class="mx-auto max-w-5xl px-4">
+    <div class="container">
         <div class="divider"></div>
         <!--文章内容区-->
         <div class="post-body">
             <?php if ($is_one_layout) {?>
-                <ul class="mt-3 divide-y divide-gray-100">
+                <ul class="list-group post-list mt-3">
                     <?php balolog_get_the_posts();?>
                 </ul>
-                <ul class="flex justify-center mt-3 md:mt-10">
+                <ul class="pagination justify-content-center mt-md-5 mt-3 num-font">
                     <?php baolog_pagenavi(); ?>
                 </ul>
             <?php }else{ ?>
@@ -29,10 +29,10 @@ $is_one_layout = _lot('baolog-home-one-layout');
             <div class="tab-content" id="indexTabContent">
                 <div class="tab-pane fade show active" id="newposts" role="tabpanel" aria-labelledby="newposts-tab">
                     <!--blog posts-->
-                    <ul class="mt-3 divide-y divide-gray-100">
+                    <ul class="list-group post-list mt-3">
                         <?php balolog_get_the_posts();?>
                     </ul>
-                    <ul class="flex justify-center mt-3 md:mt-10">
+                    <ul class="pagination justify-content-center mt-md-5 mt-3 num-font">
                         <?php baolog_pagenavi(); ?>
                     </ul>
                 </div>

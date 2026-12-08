@@ -1,10 +1,6 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 @source "./components";
-@source "../../*.php";
-@source "../../template-parts";
-@source "../../pages";
-@source "../../inc";
 
 /* No preflight (Bootstrap coexistence): minimal reset for Vue islands */
 [data-vue] button { background: none; border: 0; cursor: pointer; font: inherit; }

@@ -1,3 +1,3 @@
-<ul class="flex justify-center mt-3 md:mt-10">
+<ul class="pagination justify-content-center mt-md-5 mt-3 num-font">
     <?php baolog_pagenavi(); ?>
 </ul>

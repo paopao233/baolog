@@ -54,11 +54,11 @@ function baolog_get_most_viewed($limit, $day)
     }
 
     if ($postlist != null) {
-        echo '<ul class="mt-3 divide-y divide-gray-100">';
+        echo '<ul class="list-group post-list mt-3">';
         foreach ($postlist as $post) {
-            echo '<li class="py-3 flex items-start justify-between gap-4">
-                 <div class="break-all">
-                            <h2 class="text-base font-normal"><a class="mr-1 text-gray-800 hover:text-blue-500" href="' . get_permalink($post->ID) . '" target="' . $target . '"  rel="bookmark"  
+            echo '<li class="list-group-item px-0">
+                 <div class="subject break-all">
+                            <h2><a class="mr-1" href="' . get_permalink($post->ID) . '" target="' . $target . '"  rel="bookmark"  
                             title="' . $post->post_title . '">' . wp_trim_words($post->post_title, 25) . '</a></h2>';
             //标签
 
@@ -66,7 +66,7 @@ function baolog_get_most_viewed($limit, $day)
 
             echo '</div>';
             //日期
-            echo '<span class="text-gray-400 text-sm shrink-0">'
+            echo '<span class="num-font text-muted" style="flex-shrink: 0;">'
                 . date('Y-m-d H:i', strtotime($post->post_date)) .
                 '</span></li>';
 
@@ -116,12 +116,12 @@ function balolog_get_the_posts()
     //加入了一个判断 解决了显示两次置顶文章的问题
     while (have_posts()) {
         the_post();
-        echo '<li class="py-3 flex items-start justify-between gap-4">
-                            <div class="break-all">
+        echo '<li class="list-group-item px-0">
+                            <div class="subject break-all">
                                 <h2>';
-        if (($today == get_the_time('Y-m-d')) && !$is_open_posts_today) echo '<span class="font-bold text-red-500">[&nbsp;今日更新&nbsp;]&nbsp;</span>';
-        if (is_sticky()) echo '<span class="font-bold">[&nbsp;置顶&nbsp;]&nbsp;</span>';
-        echo '<a class="mr-1 text-gray-800 hover:text-blue-500" href="';
+        if (($today == get_the_time('Y-m-d')) && !$is_open_posts_today) echo '<span class="font-weight-bold" style="color: red;">[&nbsp;今日更新&nbsp;]&nbsp;</span>';
+        if (is_sticky()) echo '<span class="font-weight-bold">[&nbsp;置顶&nbsp;]&nbsp;</span>';
+        echo '<a class="mr-1" href="';
         the_permalink();
         echo '"title="';
         the_title();
@@ -130,7 +130,7 @@ function balolog_get_the_posts()
         echo wp_trim_words(get_the_title(), 25);//限制标题字数
         echo '</a></h2>';
         the_tags('', '', '');
-        echo '</div><span class="text-gray-400 text-sm shrink-0" style="';
+        echo '</div><span class="num-font text-muted" style="flex-shrink: 0;';
         if (($today == get_the_time('Y-m-d')) && !$is_open_posts_today) echo 'color:red !important;';
         echo '">';
         the_time('Y-m-d H:i');
