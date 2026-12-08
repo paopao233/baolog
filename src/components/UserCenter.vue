@@ -6,7 +6,7 @@ const loading = ref(true)
 async function load() {
   loading.value = true
   const w = window as any
-  const res = await fetch(`${w.baolog.restUrl}baolog/v1/me/${tab.value}`, { headers: { 'X-WP-Nonce': w.baolog.nonce } })
+  const res = await fetch(`${w.baolog.restUrl}me/${tab.value}`, { headers: { 'X-WP-Nonce': w.baolog.nonce } })
   items.value = res.ok ? await res.json() : []
   loading.value = false
 }
